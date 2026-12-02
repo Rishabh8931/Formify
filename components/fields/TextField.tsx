@@ -1,7 +1,12 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { MdTextFields } from "react-icons/md";
-import { ElementType, FormElement, FormElementInstance } from "../FormElement";
+import {
+  ElementType,
+  FormElement,
+  FormElementInstance,
+  SubmitFunction,
+} from "../FormElement";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { z } from "zod";
@@ -84,9 +89,12 @@ function DesingerComponent({
 // Render a configured text field as a user-fillable control in the preview.
 function FormComponent({
   elementInstance,
+  submitValue,
 }: {
   elementInstance: FormElementInstance;
+  submitValue?: SubmitFunction;
 }) {
+  const [value, setValue] = useState("");
   const element = elementInstance as CustomInstace;
   const { required, label, placeholder, helperText } = element.extraAttributes;
   return (
@@ -101,6 +109,14 @@ function FormComponent({
         placeholder={placeholder}
         required={required}
         aria-required={required}
+        onChange={(e) => {
+          setValue(e.target.value);
+        }}
+        onBlur={(e) => {
+          if (!submitValue) return;
+          submitValue(element.id, e.target.value);
+        }}
+        value={value}
       />
       {helperText && (
         <p className="text-[0.8rem] text-muted-foreground">{helperText}</p>

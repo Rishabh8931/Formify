@@ -1,6 +1,7 @@
 import { TextFieldFormElement } from "./fields/TextField";
 
 export type ElementType = "TextField";
+export type SubmitFunction = (key: string, value: string) => void;
 
 export type FormElement = {
   type: ElementType;
@@ -18,6 +19,7 @@ export type FormElement = {
 
   formComponent: React.FC<{
     elementInstance: FormElementInstance;
+    submitValue?: SubmitFunction;
   }>;
 
   propertiesComponent: React.FC<{

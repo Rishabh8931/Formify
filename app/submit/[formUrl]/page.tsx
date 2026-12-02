@@ -2,9 +2,17 @@ import { GetFormByShareUrl } from "@/actions/form";
 import { FormElementInstance } from "@/components/FormElement";
 import FormSubmitComponent from "@/components/FormSubmitComponent";
 import React from "react";
+import { connection } from "next/server";
 
-async function SubmitPage({ params }: { params: { formUrl: string } }) {
-  const form = await GetFormByShareUrl(params.formUrl);
+async function SubmitPage({
+  params,
+}: {
+  params: Promise<{ formUrl: string }>;
+}) {
+  const { formUrl } = await params;
+  await connection();
+
+  const form = await GetFormByShareUrl(formUrl);
 
   if (!form) {
     return <div>Form not found</div>;
@@ -13,7 +21,7 @@ async function SubmitPage({ params }: { params: { formUrl: string } }) {
   const formContent = JSON.parse(form.content) as FormElementInstance[];
 
   return (
-    <FormSubmitComponent formContent={formContent} formUrl={params.formUrl} />
+    <FormSubmitComponent formContent={formContent} formUrl={formUrl} />
   );
 }
 
