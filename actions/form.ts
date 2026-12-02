@@ -132,7 +132,7 @@ export async function PublishForm(id: number) {
   });
 }
 
-export async function GetFormByShareUrl(shareUrl: string) {
+export async function GetFormByShareUrl(fromUrl: string) {
   return await prisma.form.update({
     select: {
       content: true,
@@ -143,7 +143,7 @@ export async function GetFormByShareUrl(shareUrl: string) {
       },
     },
     where: {
-      shareUrl: shareUrl,
+      shareUrl: fromUrl,
       published: true,
     },
   });
