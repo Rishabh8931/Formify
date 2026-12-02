@@ -115,7 +115,7 @@ function StatsCards({ data, loading }: StatsCardsProps) {
   );
 }
 
-function StatsCard({
+export function StatsCard({
   title,
   value,
   helperText,
@@ -209,7 +209,7 @@ function FormCard({ form }: { form: Form }) {
         {form.published && (
           <Button
             nativeButton={false}
-            render={<Link href={`/form/${form.id}`} />}
+            render={<Link href={`/forms/${form.id}`} />}
           >
             View submissions <BiRightArrowAlt />
           </Button>
