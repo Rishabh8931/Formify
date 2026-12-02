@@ -103,6 +103,7 @@ export default async function FormDetailPage({
 }
 
 function SubmissionTable({ id }: { id: number }) {
+  const form = await GetFormWithSubmissions(id);
   return (
     <Suspense fallback={<Loading />}>
       <div className="w-full overflow-x-auto">{id}</div>
