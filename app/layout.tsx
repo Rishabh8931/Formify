@@ -6,6 +6,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toast";
 import DesignerContextProvider from "@/components/context/DesignerContext";
+import NextToploader from "nextjs-toploader";
 
 const publicSansHeading = Public_Sans({
   subsets: ["latin"],
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         )}
       >
         <body className="min-h-full flex flex-col">
+          <NextToploader />
           <DesignerContextProvider>
             <ThemeProvider
               attribute="class"

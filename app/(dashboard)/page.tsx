@@ -115,7 +115,7 @@ function StatsCards({ data, loading }: StatsCardsProps) {
   );
 }
 
-function StatsCard({
+ export function StatsCard({
   title,
   value,
   helperText,
@@ -153,7 +153,7 @@ function StatsCard({
   );
 }
 
-function FormCardSkeleton() {
+ export function FormCardSkeleton() {
   return (
     <Skeleton className="h-[190px] w-full rounded-2xl border border-border/70" />
   );
@@ -172,7 +172,7 @@ async function FormCards() {
   );
 }
 
-function FormCard({ form }: { form: Form }) {
+export function FormCard({ form }: { form: Form }) {
   return (
     <Card className="h-[190px] rounded-2xl border-0 shadow-sm ring-1 ring-border/70 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-foreground/[0.06]">
       <CardHeader className="flex flex-row items-start justify-between gap-4">
@@ -209,7 +209,7 @@ function FormCard({ form }: { form: Form }) {
         {form.published && (
           <Button
             nativeButton={false}
-            render={<Link href={`/form/${form.id}`} />}
+            render={<Link href={`/forms/${form.id}`} />}
           >
             View submissions <BiRightArrowAlt />
           </Button>
