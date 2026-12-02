@@ -133,7 +133,7 @@ export async function PublishForm(id: number) {
 }
 
 export async function GetFormByShareUrl(shareUrl: string) {
-  const form = await prisma.form.update({
+  return await prisma.form.update({
     select: {
       content: true,
     },
