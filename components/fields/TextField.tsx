@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MdTextFields } from "react-icons/md";
 import {
   ElementType,
@@ -113,11 +113,8 @@ function FormComponent({
   defaultValue?: string;
 }) {
   const [value, setValue] = useState(defaultValue || "");
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    setError(isInvalid === true);
-  }, [isInvalid]);
+  const [localError, setLocalError] = useState(false);
+  const error = localError || isInvalid === true;
 
   const element = elementInstance as CustomInstace;
   const { required, label, placeholder, helperText } = element.extraAttributes;
@@ -140,7 +137,7 @@ function FormComponent({
         onBlur={(e) => {
           if (!submitValue) return;
           const valid = TextFieldFormElement.validate(element, e.target.value);
-          setError(valid);
+          setLocalError(!valid);
           if (!valid) return;
           submitValue(element.id, e.target.value);
         }}
@@ -178,8 +175,6 @@ function PropertiesComponent({
   });
 
   const { updateElement } = useDesigner();
-
-  useEffect(() => {}, [form, element]);
 
   function applyChanges(values: PropertiesFormSchemaType) {
     const { label, placeholder, required, helperText } = values;
