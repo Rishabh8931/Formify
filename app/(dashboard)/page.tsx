@@ -24,22 +24,29 @@ import { Form } from "../generated/prisma/browser";
 
 export default function Home() {
   return (
-    <div className="w-full px-4 pt-4 md:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-4 sm:px-8 lg:px-10">
       <Suspense fallback={<StatsCards loading />}>
         <CardStatsWrapper />
       </Suspense>
-      <Separator className="my-4" />
-      <h2 className="text-4xl font-bold col-span-2">Your Forms</h2>
-      <Separator className="my-4" />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <CreateFormBtn />
+      <Separator className="my-8 opacity-60" />
+      <div className="mb-6">
+        <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+          Your Forms
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Create, manage, and review your forms.
+        </p>
       </div>
 
       <Suspense
-        fallback={[1, 2, 3, 4].map((i) => (
-          <FormCardSkeleton key={i} />
-        ))}
+        fallback={
+          <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <CreateFormBtn />
+            {[1, 2, 3, 4].map((i) => (
+              <FormCardSkeleton key={i} />
+            ))}
+          </div>
+        }
       >
         <FormCards />
       </Suspense>
@@ -62,39 +69,47 @@ function StatsCards({ data, loading }: StatsCardsProps) {
     `${(value ?? 0).toFixed(1)} %`;
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 pt-8 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid w-full grid-cols-1 gap-4 pt-5 sm:grid-cols-2 xl:grid-cols-4">
       <StatsCard
         title="total visits"
-        icon={<LuView className="size-5 text-blue-600" />}
+        icon={
+          <LuView className="size-10 rounded-xl bg-blue-50 p-2 text-blue-600" />
+        }
         helperText="All time form visits"
         value={data?.visits.toLocaleString() ?? "0"}
         loading={loading}
-        className="shadow-lg shadow-blue-600/20"
+        className="border-0 shadow-sm ring-1 ring-border/70"
       />
       <StatsCard
         title="total submissions"
-        icon={<FaWpforms className="size-5 text-yellow-600" />}
+        icon={
+          <FaWpforms className="size-10 rounded-xl bg-amber-50 p-2 text-amber-600" />
+        }
         helperText="All time form submissions"
         value={data?.submissions.toLocaleString() ?? "0"}
         loading={loading}
-        className="shadow-lg shadow-yellow-600/20"
+        className="border-0 shadow-sm ring-1 ring-border/70"
       />
       <StatsCard
         title="Submission Rate"
-        icon={<HiCursorClick className="size-5 text-green-600" />}
+        icon={
+          <HiCursorClick className="size-10 rounded-xl bg-emerald-50 p-2 text-emerald-600" />
+        }
         helperText="Percentage of visits that submit"
         value={formatPercent(data?.submissionRate)}
         loading={loading}
-        className="shadow-lg shadow-green-600/20"
+        className="border-0 shadow-sm ring-1 ring-border/70"
       />
 
       <StatsCard
         title="Bounce Rate"
-        icon={<TbArrowBounce className="size-5 text-red-600" />}
+        icon={
+          <TbArrowBounce className="size-10 rounded-xl bg-rose-50 p-2 text-rose-600" />
+        }
         helperText="Visits that leave without submitting"
         value={formatPercent(data?.bounceRate)}
         loading={loading}
-        className="shadow-lg shadow-red-600/20"
+        className="border-0 shadow-sm ring-1 ring-border/70"
       />
     </div>
   );
@@ -118,13 +133,13 @@ function StatsCard({
   return (
     <Card className={className}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground ">
+        <CardTitle className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {title}
         </CardTitle>
         {icon}
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">
+        <div className="mt-1 text-3xl font-semibold tracking-tight text-foreground">
           {loading && (
             <Skeleton>
               <span className="opacity-0 ">0</span>
@@ -132,21 +147,24 @@ function StatsCard({
           )}
           {!loading && value}
         </div>
-        <p className="pt-1 text-xs text-muted-foreground">{helperText}</p>
+        <p className="pt-1.5 text-xs text-muted-foreground">{helperText}</p>
       </CardContent>
     </Card>
   );
 }
 
 function FormCardSkeleton() {
-  return <Skeleton className="border-2 border-primary/20 h-[190px] w-full" />;
+  return (
+    <Skeleton className="h-[190px] w-full rounded-2xl border border-border/70" />
+  );
 }
 
 async function FormCards() {
   const forms = await GetForms();
 
   return (
-    <div className="grid w-full grid-cols-1 gap-6 pt-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid w-full grid-cols-1 gap-5 pt-1 md:grid-cols-2 lg:grid-cols-3">
+      <CreateFormBtn />
       {forms.map((form) => (
         <FormCard key={form.id} form={form} />
       ))}
@@ -156,11 +174,11 @@ async function FormCards() {
 
 function FormCard({ form }: { form: Form }) {
   return (
-    <Card className="h-[190px] transition-shadow hover:shadow-md">
+    <Card className="h-[190px] rounded-2xl border-0 shadow-sm ring-1 ring-border/70 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-foreground/[0.06]">
       <CardHeader className="flex flex-row items-start justify-between gap-4">
         <div className="min-w-0">
           <CardTitle className="truncate font-bold">{form.name}</CardTitle>
-          <CardDescription className="flex items-center justify-between text-muted-foreground text-sm">
+          <CardDescription className="mt-1 flex items-center justify-between gap-3 text-xs text-muted-foreground">
             {formatDistance(form.createdAt, new Date(), { addSuffix: true })}
             {!form.published && (
               <span className="flex items-center gap-2">
@@ -176,8 +194,8 @@ function FormCard({ form }: { form: Form }) {
           variant="outline"
           className={
             form.published
-              ? "border-green-200 bg-green-100 text-green-700"
-              : "border-red-200 bg-red-100 text-red-700"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+              : "border-amber-200 bg-amber-50 text-amber-700"
           }
         >
           {form.published ? "Published" : "Draft"}

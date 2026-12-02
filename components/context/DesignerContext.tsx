@@ -16,6 +16,8 @@ type DesignerContextType = {
 
   selectedElement: FormElementInstance | null;
   setSelectedElement: Dispatch<SetStateAction<FormElementInstance | null>>;
+  setElements: Dispatch<SetStateAction<FormElementInstance[]>>;
+  updateElement: (id: string, updatedElement: FormElementInstance) => void;
 };
 
 export const DesignerContext = createContext<DesignerContextType | null>(null);
@@ -46,6 +48,17 @@ export default function DesignerContextProvider({
     });
   };
 
+  const updateElement = (id: string, updatedElement: FormElementInstance) => {
+    setElements((prevElements) => {
+      const newElements = [...prevElements];
+      const index = newElements.findIndex((element) => element.id === id);
+      if (index !== -1) {
+        newElements[index] = updatedElement;
+      }
+      return newElements;
+    });
+  };
+
   return (
     <DesignerContext.Provider
       value={{
@@ -54,6 +67,8 @@ export default function DesignerContextProvider({
         removeElement,
         selectedElement,
         setSelectedElement,
+        updateElement,
+        setElements,
       }}
     >
       {children}

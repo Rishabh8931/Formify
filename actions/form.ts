@@ -5,7 +5,6 @@ import { FormSchemaType, formSchema } from "@/schema/form";
 import { refresh } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 
-
 export async function GetFormStats() {
   const user = await currentUser();
   if (!user) {
@@ -54,7 +53,7 @@ export async function CreateForm(data: FormSchemaType) {
       description,
       userId: user.id,
     },
-  }); 
+  });
 
   if (!form) {
     throw new Error("Form creation failed");
@@ -64,20 +63,20 @@ export async function CreateForm(data: FormSchemaType) {
   return form.id;
 }
 
-export async function GetForms(){
-    const user = await currentUser();
-    if(!user){
-      redirect("/sign-in");
-    }
+export async function GetForms() {
+  const user = await currentUser();
+  if (!user) {
+    redirect("/sign-in");
+  }
 
-    return await prisma.form.findMany({
-      where: {
-        userId: user.id,
-      },
-      orderBy:{
-        createdAt: "desc"
-      }
-    })
+  return await prisma.form.findMany({
+    where: {
+      userId: user.id,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
 }
 
 export async function GetFormById(id: number) {
@@ -98,4 +97,37 @@ export async function GetFormById(id: number) {
   }
 
   return form;
+}
+
+export async function UpdateFormContent(id: number, jsonContent: string) {
+  const user = await currentUser();
+  if (!user) {
+    redirect("/sign-in");
+  }
+  return await prisma.form.update({
+    where: {
+      userId: user.id,
+      id: id,
+    },
+    data: {
+      content: jsonContent,
+    },
+  });
+}
+
+export async function PublishForm(id: number) {
+  const user = await currentUser();
+  if (!user) {
+    redirect("/sign-in");
+  }
+
+  return await prisma.form.update({
+    where: {
+      userId: user.id,
+      id: id,
+    },
+    data: {
+      published: true,
+    },
+  });
 }

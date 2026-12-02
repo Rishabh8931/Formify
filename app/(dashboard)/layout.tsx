@@ -5,25 +5,16 @@ import Logo from  "@/components/Logo"
 
 function Layout({children}: {children: React.ReactNode}) {
   return (
-    <div
-    className = "flex flex-col min-h-screen min-w-full bg-background max-h-screen"
-    >
-      <nav className = "flex items-center justify-between broder-b border-border h-[60px] px-4 py-2">
-        <Logo/>
-        <div className = "flex gap-4 items-center">
-           <ThemeSwitcher/>
-        <UserButton />
-          </div>
-       
-
+    <div className="flex min-h-screen min-w-full flex-col bg-background">
+      <nav className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border/70 bg-background/85 px-5 py-3 shadow-sm shadow-foreground/[0.03] backdrop-blur-xl sm:px-8">
+        <Logo />
+        <div className="flex items-center gap-3">
+          <ThemeSwitcher />
+          <UserButton />
+        </div>
       </nav>
-      <main
-      className = "flex flex-grow w-full"
-      >
-        {children}
-      </main>
-      
-      </div>
+      <main className="flex w-full flex-grow">{children}</main>
+    </div>
   )
 }
  

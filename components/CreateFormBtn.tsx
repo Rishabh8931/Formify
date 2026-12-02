@@ -71,13 +71,13 @@ const CreateFormBtn = () => {
       <DialogTrigger
         render={
           <Button
-            className="group h-[190px] flex cursor-pointer flex-col items-center justify-center gap-4 border border-dashed border-primary/20 hover:border-primary/40 hover:bg-muted/60"
+            className="group flex h-[190px] cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-primary/30 bg-card/70 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/[0.03] hover:shadow-md"
             variant="outline"
           />
         }
       >
-        <BsFileEarmarkPlus className="h-8 w-8 text-muted-foreground transition-colors group-hover:text-primary" />
-        <p className="text-xl font-bold text-muted-foreground transition-colors group-hover:text-foreground">
+        <BsFileEarmarkPlus className="h-8 w-8 text-primary/70 transition-colors group-hover:text-primary" />
+        <p className="text-lg font-semibold text-muted-foreground transition-colors group-hover:text-foreground">
           Create new Form
         </p>
       </DialogTrigger>
@@ -129,7 +129,7 @@ const CreateFormBtn = () => {
                 onClick={form.handleSubmit(onSubmit)}
                 type="submit"
                 disabled={form.formState.isSubmitting}
-                className="w-full bg-blue-500 hover:bg-blue-600"
+                className="w-full bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
               >
                 {form.formState.isSubmitting ? (
                   <ImSpinner2 className="animate-spin" />
