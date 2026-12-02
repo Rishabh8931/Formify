@@ -25,6 +25,7 @@ import {
 } from "../ui/form";
 import { Sawarabi_Gothic } from "next/font/google";
 import { Switch } from "../ui/switch";
+import { cn } from "@/lib/utils";
 
 const type: ElementType = "TextField";
 
@@ -54,6 +55,19 @@ export const TextFieldFormElement: FormElement = {
     icon: MdTextFields,
     label: "Text Field",
   },
+
+  validate: (
+    formElement: FormElementInstance,
+    currentValue: string,
+  ): boolean => {
+    const element = formElement as CustomInstace;
+    if (element.extraAttributes.required) {
+      return currentValue.length > 0;
+    }
+
+    return true;
+  },
+
   designerComponent: DesingerComponent,
   formComponent: FormComponent,
   propertiesComponent: PropertiesComponent,
@@ -90,21 +104,30 @@ function DesingerComponent({
 function FormComponent({
   elementInstance,
   submitValue,
+  isInvalid,
 }: {
   elementInstance: FormElementInstance;
   submitValue?: SubmitFunction;
+  isInvalid?: boolean;
 }) {
   const [value, setValue] = useState("");
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    setError(isInvalid === true);
+  }, [isInvalid]);
+
   const element = elementInstance as CustomInstace;
   const { required, label, placeholder, helperText } = element.extraAttributes;
   return (
     <div className="flex flex-col gap-2 w-full ">
       {/* Associate the field label with its input and preserve its required state. */}
-      <Label htmlFor={element.id}>
+      <Label htmlFor={element.id} className={cn(error && "text-red-500")}>
         {label}
         {required && <span className="text-red-500">*</span>}{" "}
       </Label>
       <Input
+        className={cn(error && "border-red-500")}
         id={element.id}
         placeholder={placeholder}
         required={required}
@@ -114,12 +137,22 @@ function FormComponent({
         }}
         onBlur={(e) => {
           if (!submitValue) return;
+          const valid = TextFieldFormElement.validate(element, e.target.value);
+          setError(valid);
+          if (!valid) return;
           submitValue(element.id, e.target.value);
         }}
         value={value}
       />
       {helperText && (
-        <p className="text-[0.8rem] text-muted-foreground">{helperText}</p>
+        <p
+          className={cn(
+            "text-[0.8rem] text-muted-foreground",
+            error && "text-red-500",
+          )}
+        >
+          {helperText}
+        </p>
       )}
     </div>
   );
