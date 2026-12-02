@@ -148,3 +148,22 @@ export async function GetFormByShareUrl(fromUrl: string) {
     },
   });
 }
+
+export async function SubmitForm(formUrl: string, jsonContent: string) {
+  return await prisma.form.update({
+    data: {
+      submissions: {
+        increment: 1,
+      },
+      FormSubmissions: {
+        create: {
+          content: jsonContent,
+        },
+      },
+    },
+    where: {
+      shareUrl: formUrl,
+      published: true,
+    },
+  });
+}
