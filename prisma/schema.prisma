@@ -13,25 +13,23 @@ datasource db {
 }
 
 model Form {
-  id          Int    @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
   userId      String
   name        String
-  description String  @default("")
-  content     String  @default("[]")
-  published  Boolean @default(false)
+  description String   @default("")
+  content     String   @default("[]")
+  published   Boolean  @default(false)
   createdAt   DateTime @default(now())
 
+  visits      Int @default(0)
+  submissions Int @default(0)
 
-  visits      Int    @default(0)
-  submissions Int    @default(0)
-
-  shareUrl   String  @default(uuid())
+  shareUrl        String            @unique @default(uuid())
   FormSubmissions FormSubmissions[]
 
- @@unique([userId, name])
+  @@unique([userId, name])
   @@index([userId])
 }
-
 
 model FormSubmissions {
   id        Int      @id @default(autoincrement())
@@ -40,7 +38,7 @@ model FormSubmissions {
   createdAt DateTime @default(now())
   form      Form     @relation(fields: [formId], references: [id])
 
-  content   String   
+  content String
 
   @@index([formId])
 }
