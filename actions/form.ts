@@ -167,3 +167,19 @@ export async function SubmitForm(formUrl: string, jsonContent: string) {
     },
   });
 }
+
+export async function GetFormWithSubmissions(id: number) {
+  const user = await currentUser();
+  if (!user) {
+    redirect("/sign-in");
+  }
+
+  return await prisma.form.findUnique({
+    where: {
+      id,
+    },
+    include: {
+      FormSubmissions: true,
+    },
+  });
+}
