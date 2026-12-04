@@ -1,6 +1,14 @@
 import { ParagraphFieldFormElement } from "./fields/ParagraphField";
 import { SeparatorFieldFormElement } from "./fields/SeparatorField";
+import { SpacerFieldFormElement } from "./fields/SpacerField";
 import { SubTitleFieldFormElement } from "./fields/SubTitleField";
+import {
+  EmailFieldFormElement,
+  LongTextFieldFormElement,
+  NumberFieldFormElement,
+  PhoneFieldFormElement,
+  UrlFieldFormElement,
+} from "./fields/TextInputFields";
 import { TextFieldFormElement } from "./fields/TextField";
 import { TitleFieldFormElement } from "./fields/TitleField";
 
@@ -9,7 +17,13 @@ export type ElementType =
   | "TitleField"
   | "SubTitleField"
   | "ParagraphField"
-  | "SeparatorField";
+  | "SeparatorField"
+  | "SpacerField"
+  | "EmailField"
+  | "PhoneField"
+  | "NumberField"
+  | "UrlField"
+  | "LongTextField";
 export type SubmitFunction = (key: string, value: string) => void;
 
 export type FormElement = {
@@ -56,4 +70,10 @@ export const FormElements: FormElementsType = {
   SubTitleField: SubTitleFieldFormElement,
   ParagraphField: ParagraphFieldFormElement,
   SeparatorField: SeparatorFieldFormElement,
+  SpacerField: SpacerFieldFormElement,
+  EmailField: EmailFieldFormElement,
+  PhoneField: PhoneFieldFormElement,
+  NumberField: NumberFieldFormElement,
+  UrlField: UrlFieldFormElement,
+  LongTextField: LongTextFieldFormElement,
 };

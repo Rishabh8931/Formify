@@ -17,12 +17,22 @@ function FormElementSidebar() {
         <SidebarBtnElement formElement={FormElements.SubTitleField} />
         <SidebarBtnElement formElement={FormElements.ParagraphField} />
         <SidebarBtnElement formElement={FormElements.SeparatorField} />
+        <SidebarBtnElement formElement={FormElements.SpacerField} />
 
         <p className="text-sm text-muted-foreground col-span-1 md:col-span-2 my-2 place-self-start">
-          Form elements
+          Text inputs
         </p>
 
         <SidebarBtnElement formElement={FormElements.TextField} />
+        <SidebarBtnElement formElement={FormElements.EmailField} />
+        <SidebarBtnElement formElement={FormElements.PhoneField} />
+        <SidebarBtnElement formElement={FormElements.NumberField} />
+        <SidebarBtnElement formElement={FormElements.UrlField} />
+
+        <p className="text-sm text-muted-foreground col-span-1 md:col-span-2 my-2 place-self-start">
+          Long text
+        </p>
+        <SidebarBtnElement formElement={FormElements.LongTextField} />
       </div>
     </div>
   );
