@@ -1,20 +1,15 @@
 "use client";
-import React, { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { ImShare } from "react-icons/im";
 import { toast } from "./ui/toast";
+import { useClientOrigin } from "@/hooks/use-client-origin";
 
 function FormShareLink({ shareUrl }: { shareUrl: string }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const origin = useClientOrigin();
 
-  if (!mounted) {
-    return null; // Render nothing on the server side to avoid hydration mismatch
-  }
-  const shareLink = `${window.location.origin}/submit/${shareUrl}`;
+  if (!origin) return null;
+  const shareLink = `${origin}/submit/${shareUrl}`;
 
   return (
     <div className="flex grow gap-8 justify-between">

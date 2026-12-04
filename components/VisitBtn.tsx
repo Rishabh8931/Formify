@@ -1,17 +1,12 @@
 "use client";
-import React, { useEffect, useState } from "react";
 import { Button } from "./ui/button";
+import { useClientOrigin } from "@/hooks/use-client-origin";
 
 function VisitBtn({ shareUrl }: { shareUrl: string }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const origin = useClientOrigin();
 
-  if (!mounted) {
-    return null; // Render nothing on the server side to avoid hydration mismatch
-  }
-  const shareLink = `${window.location.origin}/submit/${shareUrl}`;
+  if (!origin) return null;
+  const shareLink = `${origin}/submit/${shareUrl}`;
 
   return (
     <Button onClick={() => window.open(shareLink, "_blank")}>Visit Form</Button>
