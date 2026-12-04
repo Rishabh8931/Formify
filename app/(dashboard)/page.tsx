@@ -1,5 +1,6 @@
 import { GetFormStats, GetForms } from "@/actions/form";
 import CreateFormBtn from "@/components/CreateFormBtn";
+import DeleteFormButton from "@/components/DeleteFormButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -205,16 +206,15 @@ export function FormCard({ form }: { form: Form }) {
       <CardContent className="h-[20px] truncate text-sm text-muted-foreground">
         {form.description || "No description provided"}
       </CardContent>
-      <CardFooter className="mt-auto text-xs text-muted-foreground">
-        {form.published && (
+      <CardFooter className="mt-auto flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        {form.published ? (
           <Button
             nativeButton={false}
             render={<Link href={`/forms/${form.id}`} />}
           >
             View submissions <BiRightArrowAlt />
           </Button>
-        )}
-        {!form.published && (
+        ) : (
           <Button
             nativeButton={false}
             render={<Link href={`/builder/${form.id}`} />}
@@ -222,6 +222,7 @@ export function FormCard({ form }: { form: Form }) {
             Edit form <FaEdit />
           </Button>
         )}
+        <DeleteFormButton formId={form.id} formName={form.name} />
       </CardFooter>
     </Card>
   );
