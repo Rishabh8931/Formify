@@ -79,6 +79,54 @@ export async function GetForms() {
   });
 }
 
+export async function DeleteForm(id: number) {
+  if (!Number.isSafeInteger(id) || id < 1) {
+    throw new Error("Invalid form ID");
+  }
+
+  const user = await currentUser();
+  if (!user) {
+    redirect("/sign-in");
+  }
+
+  const deleted = await prisma.$transaction(async (tx) => {
+    const form = await tx.form.findFirst({
+      where: {
+        id,
+        userId: user.id,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!form) {
+      return false;
+    }
+
+    await tx.formSubmissions.deleteMany({
+      where: {
+        formId: form.id,
+      },
+    });
+    await tx.form.delete({
+      where: {
+        id: form.id,
+        userId: user.id,
+      },
+    });
+
+    return true;
+  });
+
+  if (!deleted) {
+    return { success: false as const, message: "Form not found." };
+  }
+
+  refresh();
+  return { success: true as const };
+}
+
 export async function GetFormById(id: number) {
   const user = await currentUser();
   if (!user) {
