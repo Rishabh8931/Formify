@@ -21,6 +21,7 @@ function FormElementSidebar() {
         </p>
 
         <SidebarBtnElement formElement={FormElements.TextField} />
+        <SidebarBtnElement formElement={FormElements.ParagraphField} />
       </div>
     </div>
   );
