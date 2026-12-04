@@ -10,7 +10,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         <Logo />
         <ThemeSwitcher />
       </nav>
-      <main className="flex w-full flex-grow">{children}</main>
+      <main className="flex w-full flex-1 flex-col">{children}</main>
     </div>
   );
 }
