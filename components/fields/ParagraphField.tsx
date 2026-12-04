@@ -1,7 +1,6 @@
 "use client";
 import { ElementType, FormElement, FormElementInstance } from "../FormElement";
 import { Label } from "../ui/label";
-import { Input } from "../ui/input";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -17,6 +16,7 @@ import {
 } from "../ui/form";
 import { LuHeading1 } from "react-icons/lu";
 import { BsTextParagraph } from "react-icons/bs";
+import { Textarea } from "../ui/textarea";
 
 const type: ElementType = "ParagraphField";
 
@@ -129,7 +129,8 @@ function PropertiesComponent({
             <FormItem>
               <FormLabel>Text</FormLabel>
               <FormControl>
-                <Input
+                <Textarea
+                  rows={5}
                   {...field}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
