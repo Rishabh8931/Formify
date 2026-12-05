@@ -44,11 +44,12 @@ export default function PublishFormBtn({ id }: { id: number }) {
   // Show the publish confirmation dialog and its action button.
   return (
     <AlertDialog>
-      <AlertDialogTrigger>
-        <Button variant={"outline"} className="gap-2">
-          <MdPublish className="h-4 w-4" />
-          Publish
-        </Button>
+      {/* Render the styled button as the trigger itself to avoid nested buttons. */}
+      <AlertDialogTrigger
+        render={<Button variant="outline" className="gap-2" />}
+      >
+        <MdPublish className="h-4 w-4" />
+        Publish
       </AlertDialogTrigger>
 
       <AlertDialogContent>

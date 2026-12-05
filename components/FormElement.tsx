@@ -1,4 +1,6 @@
 import { ParagraphFieldFormElement } from "./fields/ParagraphField";
+import { DateFieldFormElement } from "./fields/DateField";
+import { SelectFieldFormElement } from "./fields/SelectField";
 import { SeparatorFieldFormElement } from "./fields/SeparatorField";
 import { SpacerFieldFormElement } from "./fields/SpacerField";
 import { SubTitleFieldFormElement } from "./fields/SubTitleField";
@@ -23,7 +25,9 @@ export type ElementType =
   | "PhoneField"
   | "NumberField"
   | "UrlField"
-  | "LongTextField";
+  | "LongTextField"
+  | "DateField"
+  | "SelectField";
 export type SubmitFunction = (key: string, value: string) => void;
 
 export type FormElement = {
@@ -76,4 +80,6 @@ export const FormElements: FormElementsType = {
   NumberField: NumberFieldFormElement,
   UrlField: UrlFieldFormElement,
   LongTextField: LongTextFieldFormElement,
+  DateField: DateFieldFormElement,
+  SelectField: SelectFieldFormElement,
 };

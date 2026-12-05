@@ -33,6 +33,16 @@ function FormElementSidebar() {
           Long text
         </p>
         <SidebarBtnElement formElement={FormElements.LongTextField} />
+
+        <p className="text-sm text-muted-foreground col-span-1 md:col-span-2 my-2 place-self-start">
+          Date &amp; time
+        </p>
+        <SidebarBtnElement formElement={FormElements.DateField} />
+
+        <p className="text-sm text-muted-foreground col-span-1 md:col-span-2 my-2 place-self-start">
+          Choices
+        </p>
+        <SidebarBtnElement formElement={FormElements.SelectField} />
       </div>
     </div>
   );
